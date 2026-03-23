@@ -1222,6 +1222,18 @@ function showToast(msg) {
 }
 
 // ─── INIT ───
+function togglePassVis() {
+  const p = document.getElementById('login-pass');
+  const e = document.getElementById('pass-eye');
+  if (p.style.webkitTextSecurity === 'none') {
+    p.style.webkitTextSecurity = 'disc';
+    e.textContent = '👁';
+  } else {
+    p.style.webkitTextSecurity = 'none';
+    e.textContent = '🙈';
+  }
+}
+
 function initApp() {
   // โหลด employees
   const saved = localStorage.getItem(EMP_KEY);
