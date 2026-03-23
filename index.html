@@ -185,7 +185,7 @@ body{font-family:var(--font);background:var(--bg);color:var(--text);font-size:15
     </div>
     <div class="field">
       <label>รหัสผ่าน</label>
-      <input type="password" id="login-pass" placeholder="กรอกรหัสผ่าน" autocomplete="current-password">
+      <input type="password" id="login-pass" placeholder="กรอกรหัสผ่าน" autocomplete="new-password">
     </div>
     <button class="btn" onclick="doLogin()">เข้าสู่ระบบ</button>
   </div>
@@ -1230,6 +1230,10 @@ function initApp() {
   localStorage.setItem(EMP_KEY, JSON.stringify(S.employees));
 
   refreshDropdowns();
+
+  // clear password on load ป้องกัน autofill
+  const lp = document.getElementById('login-pass');
+  if (lp) { lp.value = ''; setTimeout(() => { lp.value = ''; }, 200); }
 
   // close modal on overlay click
   document.querySelectorAll('.modal-overlay').forEach(o => {
